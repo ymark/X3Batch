@@ -11,9 +11,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.HashSet;
 import java.util.stream.Stream;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamWriter;
+import javax.xml.stream.XMLStreamException;
 import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.openxml4j.opc.OPCPackage;
 import org.apache.poi.openxml4j.opc.PackageAccess;
@@ -26,6 +29,15 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
  * @author Yannis Marketakis (marketak 'at' ics 'dot' forth 'dot' gr)
  */
 public class X3Batch {
+
+    // Group definitions use normalized XML header names.
+    private static final Map<String, Map<String, List<String>>> MULTIVALUED_GROUPS = Map.of(
+            "Artworks", Map.of("Material", List.of("Матеріали", "Material_AAT_ID", "Material_TERM"), 
+                    "Technique", List.of("Техніка","Technique_AAT_ID","Technique_Term"))
+            );
+
+    // Only these columns may repeat a single value across a group.
+    private static final Set<String> BROADCAST_COLUMNS = Set.of("Матеріали","Техніка");
     
     private static void executePipeline(Path xlsxFolder, Path outputFolder) {
         try {
@@ -171,13 +183,8 @@ public class X3Batch {
                             writer.writeCharacters("\n    ");
                             writer.writeStartElement(elementName);
 
-                            // Generate an XML element for each column
-                            for (int j = 0; j < numberOfColumns; j++) {
-                                writer.writeCharacters("\n        ");
-                                writer.writeStartElement(headers.get(j));
-                                writer.writeCharacters(values.get(j));
-                                writer.writeEndElement();
-                            }
+                            writeRowElements(writer, sheetName, headers, values,
+                                    filename, row.getRowNum() + 1);
 
                             // Close the record element
                             writer.writeCharacters("\n    ");
@@ -205,6 +212,91 @@ public class X3Batch {
         }
     }
     
+    private static void writeRowElements(XMLStreamWriter writer,
+            String sheetName, List<String> headers, List<String> values,
+            String filename, int rowNumber) throws XMLStreamException {
+
+        Map<String, List<String>> groups = MULTIVALUED_GROUPS.getOrDefault(
+                sheetName, Map.of());
+        Set<String> processedGroups = new HashSet<>();
+
+        for (int j = 0; j < headers.size(); j++) {
+            String header = headers.get(j);
+            String groupName = null;
+            for (Map.Entry<String, List<String>> group : groups.entrySet()) {
+                if (group.getValue().contains(header)) {
+                    groupName = group.getKey();
+                    break;
+                }
+            }
+            if (groupName == null) {
+                writer.writeCharacters("\n        ");
+                writer.writeStartElement(header);
+                writer.writeCharacters(values.get(j));
+                writer.writeEndElement();
+            } else if (processedGroups.add(groupName)) {
+                writeMultivaluedGroup(writer, groupName, groups.get(groupName),
+                        headers, values, filename, sheetName, rowNumber);
+            }
+        }
+    }
+
+    private static void writeMultivaluedGroup(XMLStreamWriter writer,
+            String groupName, List<String> columns, List<String> headers,
+            List<String> values, String filename, String sheetName,
+            int rowNumber) throws XMLStreamException {
+
+        Map<String, String[]> groupedValues = new LinkedHashMap<>();
+        int maxValues = 0;
+        for (String column : columns) {
+            int index = headers.indexOf(column);
+            String value = index >= 0 ? values.get(index) : "";
+            // Preserve empty positions to avoid shifting the ID/term association.
+            String[] parts = value.split(";", -1);
+            groupedValues.put(column, parts);
+            maxValues = Math.max(maxValues, parts.length);
+        }
+
+        for (Map.Entry<String, String[]> entry : groupedValues.entrySet()) {
+            String[] parts = entry.getValue();
+            boolean broadcast = parts.length == 1 && BROADCAST_COLUMNS.contains(entry.getKey());
+            if (!broadcast && parts.length != maxValues
+                    && !(parts.length == 1 && parts[0].trim().isEmpty())) {
+                System.err.printf("Unequal group lengths: %s | %s | row %d | %s | %s: %d (expected %d)%n",
+                        filename, sheetName, rowNumber, groupName, entry.getKey(), parts.length, maxValues);
+            }
+        }
+
+        for (int i = 0; i < maxValues; i++) {
+            Map<String, String> groupValues = new LinkedHashMap<>();
+            boolean hasPositionalValue = false;
+            for (Map.Entry<String, String[]> entry : groupedValues.entrySet()) {
+                String[] parts = entry.getValue();
+                boolean broadcast = parts.length == 1 && BROADCAST_COLUMNS.contains(entry.getKey());
+                String value = broadcast ? parts[0].trim()
+                        : i < parts.length ? parts[i].trim() : "";
+                groupValues.put(entry.getKey(), value);
+                // Do not create a spurious group solely from a replicated label.
+                if (!value.isEmpty() && (!broadcast || i == 0)) {
+                    hasPositionalValue = true;
+                }
+            }
+            if (!hasPositionalValue) {
+                continue;
+            }
+            writer.writeCharacters("\n        ");
+            writer.writeStartElement(groupName);
+            for (Map.Entry<String, String> entry : groupValues.entrySet()) {
+                writer.writeCharacters("\n            ");
+                writer.writeStartElement(entry.getKey());
+                writer.writeCharacters(entry.getValue());
+                writer.writeEndElement();
+            }
+            writer.writeCharacters("\n        ");
+            writer.writeEndElement();
+        }
+    }
+
     private static double elapsedSeconds(long start) {
         return (System.nanoTime() - start) / 1_000_000_000.0;
     }
@@ -228,7 +320,7 @@ public class X3Batch {
     
     public static void main(String[] args) {
         System.out.println("xlsx -- > XML ");
-        executePipeline(Path.of("Y:/Projects/SPARRK-UA/technical/xlsx/"), Path.of("Y:/Projects/SPARRK-UA/technical/xml/"));
+        executePipeline(Path.of("Y:/Projects/SPARRK-UA/technical/xlsx/"), Path.of("Y:/Projects/SPARRK-UA/technical/xml/v2/"));
         
         System.out.println("XML --> RDF");
     }
