@@ -15,3 +15,7 @@ buildNumber.properties
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+
+INPUT_XLSX/
+XML_INTERMEDIATE/
+OUTPUT_RDF/
