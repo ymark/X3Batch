@@ -1,0 +1,2984 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x3ml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      source_type="xpath"
+      version="1.0"
+      xsi:noNamespaceSchemaLocation="https://isl.ics.forth.gr/x3ml/schema/x3ml.xsd">
+   <info>
+      <title>SPARRKUA_2</title>
+      <general_description/>
+      <source>
+         <source_info>
+            <source_schema schema_file="SPARRK-UA_Dataset-Acquisitions.xml"
+                           type="xml"
+                           version="">SPARRK-UA_Dataset-Acquisitions</source_schema>
+            <namespaces>
+               <namespace prefix="" uri=""/>
+            </namespaces>
+         </source_info>
+         <source_info>
+            <source_schema schema_file="SPARRK-UA_Dataset-Dimension.xml" type="xml" version="">SPARRK-UA_Dataset-Dimension</source_schema>
+            <namespaces>
+               <namespace prefix="" uri=""/>
+            </namespaces>
+         </source_info>
+         <source_info>
+            <source_schema schema_file="SPARRK-UA_Dataset-Valuation.xml" type="xml" version="">SPARRK-UA_Dataset-Valuation</source_schema>
+            <namespaces>
+               <namespace prefix="" uri=""/>
+            </namespaces>
+         </source_info>
+         <source_info>
+            <source_schema schema_file="SPARRK-UA_Dataset-MovementsShort.xml"
+                           type="xml"
+                           version="">SPARRK-UA_Dataset-MovementsShort</source_schema>
+            <namespaces>
+               <namespace prefix="" uri=""/>
+            </namespaces>
+         </source_info>
+         <source_info>
+            <source_schema schema_file="SPARRK-UA_Dataset-ArtworksShort.xml"
+                           type="xml"
+                           version="">SPARRK-UA_Dataset-ArtworksShort</source_schema>
+            <namespaces>
+               <namespace prefix="" uri=""/>
+            </namespaces>
+         </source_info>
+      </source>
+      <target>
+         <target_info>
+            <target_schema schema_file="CIDOC_CRM_v7.1.3.rdf" type="rdf" version="">CIDOC_CRM_v7.1.3</target_schema>
+            <namespaces>
+               <namespace prefix="owl" uri="http://www.w3.org/2002/07/owl#"/>
+               <namespace prefix="rdf" uri="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+               <namespace prefix="xsd" uri="http://www.w3.org/2001/XMLSchema#"/>
+               <namespace prefix="rdfs" uri="http://www.w3.org/2000/01/rdf-schema#"/>
+               <namespace prefix="crm" uri="http://www.cidoc-crm.org/cidoc-crm/"/>
+            </namespaces>
+         </target_info>
+         <target_info>
+            <target_schema schema_file="HDT_v1.2.rdf" type="rdf" version="">HDT_v1.2</target_schema>
+            <namespaces>
+               <namespace prefix="rdf" uri="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+               <namespace prefix="owl" uri="http://www.w3.org/2002/07/owl#"/>
+               <namespace prefix="hdto" uri="http://isl.ics.forth.gr/ontology/echoes/"/>
+               <namespace prefix="xsd" uri="http://www.w3.org/2001/XMLSchema#"/>
+               <namespace prefix="rdfs" uri="http://www.w3.org/2000/01/rdf-schema#"/>
+            </namespaces>
+         </target_info>
+         <target_info>
+            <target_schema schema_file="skos___19-09-2019115239___11334.rdf"
+                           type="rdf"
+                           version="">skos___19-09-2019115239___11334</target_schema>
+            <namespaces>
+               <namespace prefix="dct" uri="http://purl.org/dc/terms/"/>
+               <namespace prefix="owl" uri="http://www.w3.org/2002/07/owl#"/>
+               <namespace prefix="rdf" uri="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+               <namespace prefix="xsd" uri="http://www.w3.org/2001/XMLSchema#"/>
+               <namespace prefix="skos" uri="http://www.w3.org/2004/02/skos/core#"/>
+               <namespace prefix="rdfs" uri="http://www.w3.org/2000/01/rdf-schema#"/>
+               <namespace prefix="base" uri="http://www.w3.org/2004/02/skos/core"/>
+            </namespaces>
+         </target_info>
+      </target>
+      <mapping_info>
+         <mapping_created_by_org/>
+         <mapping_created_by_person/>
+         <in_collaboration_with/>
+      </mapping_info>
+      <example_data_info>
+         <example_data_from/>
+         <example_data_contact_person/>
+         <example_data_source_record/>
+         <generator_policy_info/>
+         <example_data_target_record/>
+         <thesaurus_info/>
+      </example_data_info>
+   </info>
+   <namespaces>
+      <namespace prefix="resbase" uri="http://hdto.ontology.culturalheritagecloud.eu"/>
+   </namespaces>
+   <mappings>
+      <mapping>
+         <domain>
+            <source_node>/root/Artwork</source_node>
+            <target_node>
+               <entity>
+                  <type>hdto:HC3_Tangible_Heritage_Entity</type>
+                  <type>crm:E22_Human-Made_Object</type>
+                  <instance_generator name="ObjectURI-2">
+                     <arg name="arg1" type="constant">SPARRKUA</arg>
+                     <arg name="arg2" type="xpath">Artwork_number/text()</arg>
+                  </instance_generator>
+                  <label_generator name="CompositeLabel">
+                     <arg name="label" type="constant">Artwork</arg>
+                     <arg name="text" type="xpath">Artwork_number/text()</arg>
+                  </label_generator>
+               </entity>
+            </target_node>
+         </domain>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Artwork_number</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P1_is_identified_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Artwork_number</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E42_Identifier</type>
+                     <instance_generator name="IdentifierURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Custodian_Organisation</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P49_has_former_or_current_keeper</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Custodian_Organisation</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E74_Group</type>
+                     <instance_generator name="OrgURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="SimpleLabel">
+                        <arg name="label" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Date_reported</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P1_is_identified_by</relationship>
+                  <entity>
+                     <type>crm:E42_Identifier</type>
+                     <instance_generator name="IdentifierURI">
+                        <arg name="term" type="xpath">../Artwork_number/text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Artwork_number/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P37i_was_assigned_by</relationship>
+                  <entity>
+                     <type>crm:E15_Identifier_Assignment</type>
+                     <instance_generator name="UUID"/>
+                  </entity>
+                  <relationship>crm:P4_has_time-span</relationship>
+                  <entity>
+                     <type>crm:E52_Time-Span</type>
+                     <instance_generator name="Time-SpanURI-short">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P82_at_some_time_within</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Date_reported</source_node>
+               <target_node>
+                  <entity>
+                     <type>xsd:date</type>
+                     <instance_generator name="TypedLiteralGen">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Creator</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P108i_was_produced_by</relationship>
+                  <entity>
+                     <type>crm:E12_Production</type>
+                     <instance_generator name="EventURI">
+                        <arg name="resource" type="constant">object production</arg>
+                        <arg name="term" type="xpath">../Artwork_number/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Production of</arg>
+                        <arg name="text" type="xpath">../Artwork_number/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P14_carried_out_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Creator</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E21_Person</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../ПІБ_автора/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Рік_Creation_Date</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P108i_was_produced_by</relationship>
+                  <entity>
+                     <type>crm:E12_Production</type>
+                     <instance_generator name="EventURI">
+                        <arg name="resource" type="constant">object production</arg>
+                        <arg name="term" type="xpath">../Artwork_number/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Production of</arg>
+                        <arg name="text" type="xpath">../Artwork_number/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P4_has_time-span</relationship>
+                  <entity>
+                     <type>crm:E52_Time-Span</type>
+                     <instance_generator name="Time-SpanURI-short">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P82_at_some_time_within</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Рік_Creation_Date</source_node>
+               <target_node>
+                  <entity>
+                     <type>xsd:date</type>
+                     <instance_generator name="TypedLiteralGen">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Інвентарні_номери_Inventory_numbers</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P1_is_identified_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Інвентарні_номери_Inventory_numbers</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E42_Identifier</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                     <additional>
+                        <relationship>crm:P2_has_type</relationship>
+                        <entity>
+                           <type>crm:E55_Type</type>
+                           <instance_generator name="ConceptURI-2">
+                              <arg name="scheme" type="constant">identifiers</arg>
+                              <arg name="term" type="constant">inventory numbers</arg>
+                           </instance_generator>
+                           <label_generator name="prefLabel">
+                              <arg name="text" type="constant">[inventory number]</arg>
+                           </label_generator>
+                        </entity>
+                     </additional>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>КН_Accession_Number</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P1_is_identified_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>КН_Accession_Number</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E42_Identifier</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                     <additional>
+                        <relationship>crm:P2_has_type</relationship>
+                        <entity>
+                           <type>crm:E55_Type</type>
+                           <instance_generator name="ConceptURI-2">
+                              <arg name="scheme" type="constant">identifiers</arg>
+                              <arg name="term" type="constant">accession numbers</arg>
+                           </instance_generator>
+                           <label_generator name="prefLabel">
+                              <arg name="text" type="constant">[accession number]</arg>
+                           </label_generator>
+                        </entity>
+                     </additional>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Title_of_the_artwork</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P102_has_title</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Title_of_the_artwork</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E35_Title</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Назва/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Artwork_condition</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P44_has_condition</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Artwork_condition</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E3_Condition_State</type>
+                     <instance_generator name="UUID"/>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Type_of_the_Object</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P2_has_type</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Type_of_the_Object</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E55_Type</type>
+                     <instance_generator name="ConceptURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="SimpleLabel">
+                        <arg name="label" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Artwork_description</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P3_has_note</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Artwork_description</source_node>
+               <target_node>
+                  <entity>
+                     <type>rdfs:Literal</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Опис_роботи/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Artwork_Image_link</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>hdto:HP9i_has_visual_representation</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Artwork_Image_link</source_node>
+               <target_node>
+                  <entity variable="B1">
+                     <type>hdto:HC7_Digital_Audiovisual_Object</type>
+                     <instance_generator name="UUID"/>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                     <additional>
+                        <relationship>crm:P2_has_type</relationship>
+                        <entity>
+                           <type>crm:E55_Type</type>
+                           <instance_info>
+                              <constant>image</constant>
+                           </instance_info>
+                           <instance_generator name="ConceptURI">
+                              <arg name="term" type="constant">image</arg>
+                           </instance_generator>
+                           <label_generator name="SimpleLabel">
+                              <arg name="label" type="constant">image</arg>
+                           </label_generator>
+                        </entity>
+                     </additional>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Artwork_Image_Creation_Date</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>hdto:HP9i_has_visual_representation</relationship>
+                  <entity variable="B1">
+                     <type>hdto:HC7_Digital_Audiovisual_Object</type>
+                     <instance_generator name="UUID"/>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Artwork_Image_link/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P94i_was_created_by</relationship>
+                  <entity>
+                     <type>crm:E65_Creation</type>
+                     <instance_generator name="EventURI">
+                        <arg name="resource" type="constant">creation of</arg>
+                        <arg name="term" type="xpath">../Artwork_Image_link/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">creation on</arg>
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P4_has_time-span</relationship>
+                  <entity>
+                     <type>crm:E52_Time-Span</type>
+                     <instance_generator name="Time-SpanURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P82_at_some_time_within</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Artwork_Image_Creation_Date</source_node>
+               <target_node>
+                  <entity>
+                     <type>xsd:date</type>
+                     <instance_generator name="TypedLiteralGen">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Artwork_Image_Creation_Place</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <or>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Artwork_Image_Creation_Date/text()</exists>
+                        </if>
+                     </or>
+                  </if>
+                  <relationship>hdto:HP9i_has_visual_representation</relationship>
+                  <entity variable="B1">
+                     <type>hdto:HC7_Digital_Audiovisual_Object</type>
+                     <instance_generator name="UUID"/>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Artwork_Image_link/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P94i_was_created_by</relationship>
+                  <entity>
+                     <type>crm:E65_Creation</type>
+                     <instance_generator name="EventURI">
+                        <arg name="resource" type="constant">creation of</arg>
+                        <arg name="term" type="xpath">../Artwork_Image_link/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">creation on</arg>
+                        <arg name="text" type="xpath">../Artwork_Image_Creation_Date/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P7_took_place_at</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Artwork_Image_Creation_Place</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E53_Place</type>
+                     <instance_generator name="PlaceURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="prefLabel">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>distinguishing_features</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P3_has_note</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>distinguishing_features</source_node>
+               <target_node>
+                  <entity>
+                     <type>rdfs:Literal</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Inscriptions_and_markings</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P128_carries</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Inscriptions_and_markings</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E37_Mark</type>
+                     <instance_generator name="UUID"/>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Material</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>Material_TERM/text()</exists>
+                  </if>
+                  <relationship>crm:P45_consists_of</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Material</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E57_Material</type>
+                     <type>skos:Concept</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">Material_AAT_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="prefLabel">
+                        <arg name="text" type="xpath">Material_TERM/text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Technique</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>Technique_Term/text()</exists>
+                  </if>
+                  <relationship>crm:P108i_was_produced_by</relationship>
+                  <entity>
+                     <type>crm:E12_Production</type>
+                     <instance_generator name="EventURI">
+                        <arg name="resource" type="constant">object production</arg>
+                        <arg name="term" type="xpath">../Artwork_number/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Production of</arg>
+                        <arg name="text" type="xpath">../Artwork_number/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P32_used_general_technique</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Technique</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E55_Type</type>
+                     <type>skos:Concept</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">Technique_AAT_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">Technique_Term/text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Artwork_number== Artwork_number</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P43_has_dimension</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>//Dimension</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E54_Dimension</type>
+                     <instance_generator name="TwoLevelCustomURI">
+                        <arg name="level1" type="xpath">Artwork_number/text()</arg>
+                        <arg name="level2" type="xpath">Dimension_type/text()</arg>
+                        <arg name="term" type="xpath">Dimension_Value/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="xpath">Dimension_type/text()</arg>
+                        <arg name="text" type="xpath">Dimension_Value/text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Artwork_number== Artwork_number</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P25i_moved_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>//Movement</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E9_Move</type>
+                     <instance_generator name="EventURI">
+                        <arg name="resource" type="xpath">Artwork_number/text()</arg>
+                        <arg name="term" type="xpath">substring(Movement_Title, 1, 30)</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">Movement_Title/text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Artwork_number== Artwork_number</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P24i_changed_ownership_through</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>//Acquisition</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E8_Acquisition</type>
+                     <instance_generator name="UUID"/>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">Acquisition_Title/text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Artwork_number== Artwork_number</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>hdto:HP14i_is_valued_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>//Valuation</source_node>
+               <target_node>
+                  <entity>
+                     <type>hdto:HC10_Heritage_Valuation</type>
+                     <instance_generator name="UUID"/>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Valuation of</arg>
+                        <arg name="text" type="xpath">Artwork_number/text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+      </mapping>
+      <mapping>
+         <domain>
+            <source_node>/root/Artwork/Creator</source_node>
+            <target_node>
+               <entity>
+                  <type>crm:E21_Person</type>
+                  <instance_generator name="ActorURI">
+                     <arg name="term" type="xpath">text()</arg>
+                  </instance_generator>
+                  <label_generator name="Literal">
+                     <arg name="text" type="xpath">text()</arg>
+                     <arg name="language" type="constant">en</arg>
+                  </label_generator>
+                  <label_generator name="Literal">
+                     <arg name="text" type="xpath">../ПІБ_автора/text()</arg>
+                     <arg name="language" type="constant">uk</arg>
+                  </label_generator>
+               </entity>
+            </target_node>
+            <comments>
+               <comment type="">
+                  <rationale>Creator</rationale>
+                  <alternatives/>
+                  <typical_mistakes/>
+                  <local_habits/>
+                  <link_to_cook_book/>
+                  <example>
+                     <example_source/>
+                     <example_target/>
+                  </example>
+                  <comments_last_update date="2026-12-04 12:14:30" person="Athina Kritsotaki"/>
+               </comment>
+            </comments>
+         </domain>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>../Рік_народження_автора_Creator_birth_year</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P98i_was_born</relationship>
+                  <entity>
+                     <type>crm:E67_Birth</type>
+                     <instance_generator name="EventURI-3">
+                        <arg name="arg1" type="constant">Birth of</arg>
+                        <arg name="arg2" type="xpath">../Creator/text()</arg>
+                        <arg name="arg3" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P4_has_time-span</relationship>
+                  <entity>
+                     <type>crm:E52_Time-Span</type>
+                     <instance_generator name="Time-SpanURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P82_at_some_time_within</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>../Рік_народження_автора_Creator_birth_year</source_node>
+               <target_node>
+                  <entity>
+                     <type>xsd:date</type>
+                     <instance_generator name="TypedLiteralGen">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>../Рік_смерті_автора_Creator_death_year</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P100i_died_in</relationship>
+                  <entity>
+                     <type>crm:E69_Death</type>
+                     <instance_generator name="EventURI-3">
+                        <arg name="arg1" type="constant">Death of</arg>
+                        <arg name="arg2" type="xpath">../Creator/text()</arg>
+                        <arg name="arg3" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P4_has_time-span</relationship>
+                  <entity>
+                     <type>crm:E52_Time-Span</type>
+                     <instance_generator name="Time-SpanURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P82_at_some_time_within</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>../Рік_смерті_автора_Creator_death_year</source_node>
+               <target_node>
+                  <entity>
+                     <type>xsd:date</type>
+                     <instance_generator name="TypedLiteralGen">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+      </mapping>
+      <mapping>
+         <domain>
+            <source_node>/root/Artwork/Material</source_node>
+            <target_node>
+               <entity>
+                  <type>crm:E57_Material</type>
+                  <type>skos:Concept</type>
+                  <instance_generator name="ConceptURI-3">
+                     <arg name="db" type="constant">SPARRKUA</arg>
+                     <arg name="scheme" type="constant">Material</arg>
+                     <arg name="term" type="xpath">Material_TERM/text()</arg>
+                  </instance_generator>
+                  <label_generator name="Literal">
+                     <arg name="text" type="xpath">Material_TERM/text()</arg>
+                     <arg name="language" type="constant">en</arg>
+                  </label_generator>
+                  <label_generator name="Literal">
+                     <arg name="text" type="xpath">Матеріали/text()</arg>
+                     <arg name="language" type="constant">uk</arg>
+                  </label_generator>
+               </entity>
+            </target_node>
+            <comments>
+               <comment type="">
+                  <rationale>Material</rationale>
+                  <alternatives/>
+                  <typical_mistakes/>
+                  <local_habits/>
+                  <link_to_cook_book/>
+                  <example>
+                     <example_source/>
+                     <example_target/>
+                  </example>
+                  <comments_last_update date="2026-12-04 12:14:54" person="Athina Kritsotaki"/>
+               </comment>
+            </comments>
+         </domain>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Material_AAT_ID</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>skos:closeMatch</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Material_AAT_ID</source_node>
+               <target_node>
+                  <entity>
+                     <type>skos:Concept</type>
+                     <type>crm:E57_Material</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="prefLabel">
+                        <arg name="text" type="xpath">../Material_TERM/text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+      </mapping>
+      <mapping>
+         <domain>
+            <source_node>/root/Movement</source_node>
+            <target_node>
+               <entity>
+                  <type>crm:E9_Move</type>
+                  <instance_generator name="EventURI">
+                     <arg name="resource" type="xpath">Artwork_number/text()</arg>
+                     <arg name="term" type="xpath">substring(Movement_Title, 1, 30)</arg>
+                  </instance_generator>
+                  <label_generator name="Literal">
+                     <arg name="text" type="xpath">Movement_Title/text()</arg>
+                  </label_generator>
+               </entity>
+            </target_node>
+            <comments>
+               <comment type="">
+                  <rationale>Movement</rationale>
+                  <alternatives/>
+                  <typical_mistakes/>
+                  <local_habits/>
+                  <link_to_cook_book/>
+                  <example>
+                     <example_source/>
+                     <example_target/>
+                  </example>
+                  <comments_last_update date="2026-12-09 08:24:00" person="Athina Kritsotaki"/>
+               </comment>
+            </comments>
+         </domain>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Movement_Title</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P1_is_identified_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Movement_Title</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E41_Appellation</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Пересування/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Movement_Date</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P4_has_time-span</relationship>
+                  <entity>
+                     <type>crm:E52_Time-Span</type>
+                     <instance_generator name="Time-SpanURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P82_at_some_time_within</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Movement_Date</source_node>
+               <target_node>
+                  <entity>
+                     <type>xsd:date</type>
+                     <instance_generator name="TypedLiteralGen">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Movement_purpose</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P21_had_general_purpose</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Movement_purpose</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E55_Type</type>
+                     <instance_generator name="ConceptURI-3">
+                        <arg name="db" type="constant">SPARRKUA</arg>
+                        <arg name="scheme" type="constant">Purpose</arg>
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Person_Persons_involved</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P11_had_participant</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Person_Persons_involved</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E21_Person</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="SimpleLabel">
+                        <arg name="label" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Document_ID</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P1_is_identified_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Document_ID</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E42_Identifier</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Type_of_documents</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P2_has_type</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Type_of_documents</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E55_Type</type>
+                     <instance_generator name="ConceptURI-3">
+                        <arg name="db" type="constant">SPARRKUA</arg>
+                        <arg name="scheme" type="constant">Documents</arg>
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Document_name</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P102_has_title</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Document_name</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E35_Title</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Назва_документу/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Responsible_Custodian_Organisation_for_the_documents</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P49_has_former_or_current_keeper</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Responsible_Custodian_Organisation_for_the_documents</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E74_Group</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="SimpleLabel">
+                        <arg name="label" type="xpath">text()</arg>
+                     </label_generator>
+                     <additional>
+                        <relationship>crm:P2_has_type</relationship>
+                        <entity>
+                           <type>crm:E55_Type</type>
+                           <instance_generator name="ConceptURI-2">
+                              <arg name="scheme" type="constant">groups</arg>
+                              <arg name="term" type="constant">organisation</arg>
+                           </instance_generator>
+                           <label_generator name="SimpleLabel">
+                              <arg name="label" type="constant">organisation</arg>
+                           </label_generator>
+                        </entity>
+                     </additional>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Authors</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P94i_was_created_by</relationship>
+                  <entity>
+                     <type>crm:E65_Creation</type>
+                     <instance_generator name="EventURI-2">
+                        <arg name="arg1" type="constant">Creation of</arg>
+                        <arg name="arg2" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Creation of</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P14_carried_out_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Authors</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E74_Group</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Автор/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Дата_Creation_Date_of_the_document</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P94i_was_created_by</relationship>
+                  <entity>
+                     <type>crm:E65_Creation</type>
+                     <instance_generator name="EventURI-2">
+                        <arg name="arg1" type="constant">Creation of</arg>
+                        <arg name="arg2" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Creation of</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P4_has_time-span</relationship>
+                  <entity>
+                     <type>crm:E52_Time-Span</type>
+                     <instance_generator name="Time-SpanURI-short">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P82_at_some_time_within</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Дата_Creation_Date_of_the_document</source_node>
+               <target_node>
+                  <entity>
+                     <type>xsd:date</type>
+                     <instance_generator name="TypedLiteralGen">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Document_topography</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P55_has_current_location</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Document_topography</source_node>
+               <target_node>
+                  <if>
+                     <exists>../Топографія_документу/text()</exists>
+                  </if>
+                  <entity>
+                     <type>crm:E53_Place</type>
+                     <instance_generator name="PlaceURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Топографія_документу/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Document_description</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P3_has_note</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Document_description</source_node>
+               <target_node>
+                  <entity>
+                     <type>rdfs:Literal</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Опис_документа/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Links_to_the_documents</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P67i_is_referred_to_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Links_to_the_documents</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E73_Information_Object</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Link_status</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>../Links_to_the_documents/text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P67i_is_referred_to_by</relationship>
+                  <entity>
+                     <type>crm:E73_Information_Object</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">../Links_to_the_documents/text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Links_to_the_documents/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P2_has_type</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Link_status</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E55_Type</type>
+                     <instance_generator name="ConceptURI-3">
+                        <arg name="db" type="constant">SPARRKUA</arg>
+                        <arg name="scheme" type="constant">Link status</arg>
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                     <additional>
+                        <relationship>crm:P2_has_type</relationship>
+                        <entity>
+                           <type>crm:E55_Type</type>
+                           <instance_generator name="ConceptURI">
+                              <arg name="term" type="constant">Link status</arg>
+                           </instance_generator>
+                           <label_generator name="Literal">
+                              <arg name="text" type="constant">Link status</arg>
+                           </label_generator>
+                        </entity>
+                     </additional>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Movement_Place_From_Link_to_Authority_name_coord_</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>../Movement_Place_From_Link_to_Authority_id_/text()</exists>
+                        </if>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P27_moved_from</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Movement_Place_From_Link_to_Authority_name_coord_</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E53_Place</type>
+                     <instance_generator name="ConceptURI">
+                        <arg name="term" type="xpath">../Movement_Place_From_Link_to_Authority_id_/text()</arg>
+                     </instance_generator>
+                     <label_generator name="prefLabel">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Movement_Place_From_Link_to_Authority_name_coord_</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <not>
+                              <if>
+                                 <exists>../Movement_Place_From_Link_to_Authority_id_/text()</exists>
+                              </if>
+                           </not>
+                        </if>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P27_moved_from</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Movement_Place_From_Link_to_Authority_name_coord_</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E53_Place</type>
+                     <instance_generator name="ConceptURI-3">
+                        <arg name="db" type="constant">SPARRKUA</arg>
+                        <arg name="scheme" type="constant">Place</arg>
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Movement_Place_To_Link_to_Authority_name_coordinates_</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <or>
+                        <if>
+                           <exists>../Movement_Place_To_Link_to_Authority_id_/text()</exists>
+                        </if>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                     </or>
+                  </if>
+                  <relationship>crm:P26_moved_to</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Movement_Place_To_Link_to_Authority_name_coordinates_</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E53_Place</type>
+                     <instance_generator name="ConceptURI">
+                        <arg name="term" type="xpath">../Movement_Place_To_Link_to_Authority_id_/text()</arg>
+                     </instance_generator>
+                     <label_generator name="prefLabel">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Movement_Place_To_Link_to_Authority_name_coordinates_</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <not>
+                              <if>
+                                 <exists>../Movement_Place_To_Link_to_Authority_id_/text()</exists>
+                              </if>
+                           </not>
+                        </if>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P26_moved_to</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Movement_Place_To_Link_to_Authority_name_coordinates_</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E53_Place</type>
+                     <instance_generator name="ConceptURI-3">
+                        <arg name="db" type="constant">SPARRKUA</arg>
+                        <arg name="scheme" type="constant">Place</arg>
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+      </mapping>
+      <mapping>
+         <domain>
+            <source_node>/root/Artwork/Technique</source_node>
+            <target_node>
+               <entity>
+                  <type>crm:E55_Type</type>
+                  <type>skos:Concept</type>
+                  <instance_generator name="ConceptURI-3">
+                     <arg name="db" type="constant">SPARRKUA</arg>
+                     <arg name="scheme" type="constant">Technique</arg>
+                     <arg name="term" type="xpath">Technique_Term/text()</arg>
+                  </instance_generator>
+                  <label_generator name="Literal">
+                     <arg name="text" type="xpath">Technique_Term/text()</arg>
+                     <arg name="language" type="constant">en</arg>
+                  </label_generator>
+                  <label_generator name="Literal">
+                     <arg name="text" type="xpath">Техніка/text()</arg>
+                     <arg name="language" type="constant">uk</arg>
+                  </label_generator>
+               </entity>
+            </target_node>
+            <comments>
+               <comment type="">
+                  <rationale>Technique</rationale>
+                  <alternatives/>
+                  <typical_mistakes/>
+                  <local_habits/>
+                  <link_to_cook_book/>
+                  <example>
+                     <example_source/>
+                     <example_target/>
+                  </example>
+                  <comments_last_update date="2026-12-09 08:16:15" person="Athina Kritsotaki"/>
+               </comment>
+            </comments>
+         </domain>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Technique_AAT_ID</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>skos:closeMatch</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Technique_AAT_ID</source_node>
+               <target_node>
+                  <entity>
+                     <type>skos:Concept</type>
+                     <type>crm:E55_Type</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="prefLabel">
+                        <arg name="text" type="xpath">../Technique_Term/text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+      </mapping>
+      <mapping>
+         <domain>
+            <source_node>/root/Dimension</source_node>
+            <target_node>
+               <entity>
+                  <type>crm:E54_Dimension</type>
+                  <instance_generator name="TwoLevelCustomURI">
+                     <arg name="level1" type="xpath">Artwork_number/text()</arg>
+                     <arg name="level2" type="xpath">Dimension_type/text()</arg>
+                     <arg name="term" type="xpath">Dimension_Value/text()</arg>
+                  </instance_generator>
+                  <label_generator name="CompositeLabel">
+                     <arg name="label" type="xpath">Dimension_type/text()</arg>
+                     <arg name="text" type="xpath">Dimension_Value/text()</arg>
+                  </label_generator>
+               </entity>
+            </target_node>
+            <comments>
+               <comment type="">
+                  <rationale>Dimension</rationale>
+                  <alternatives/>
+                  <typical_mistakes/>
+                  <local_habits/>
+                  <link_to_cook_book/>
+                  <example>
+                     <example_source/>
+                     <example_target/>
+                  </example>
+                  <comments_last_update date="2026-12-09 09:07:47" person="Athina Kritsotaki"/>
+               </comment>
+            </comments>
+         </domain>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Dimension_type</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P2_has_type</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Dimension_type</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E55_Type</type>
+                     <instance_generator name="ConceptURI-3">
+                        <arg name="db" type="constant">SPARRKUA</arg>
+                        <arg name="scheme" type="constant">Dimension</arg>
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Dimension_Value</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P90_has_value</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Dimension_Value</source_node>
+               <target_node>
+                  <entity>
+                     <type>rdfs:Literal</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>measurement_unit</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P91_has_unit</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>measurement_unit</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E58_Measurement_Unit</type>
+                     <instance_generator name="ConceptURI-3">
+                        <arg name="db" type="constant">SPARRKUA</arg>
+                        <arg name="scheme" type="constant">Measurement unit</arg>
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+      </mapping>
+      <mapping>
+         <domain>
+            <source_node>/root/Acquisition</source_node>
+            <target_node>
+               <entity>
+                  <type>crm:E8_Acquisition</type>
+                  <instance_generator name="UUID"/>
+                  <label_generator name="Literal">
+                     <arg name="text" type="xpath">Acquisition_Title/text()</arg>
+                  </label_generator>
+               </entity>
+            </target_node>
+            <comments>
+               <comment type="">
+                  <rationale>Acquisition (δεν εχει κανένα αναγνωριστικό σαν πληροφορία)</rationale>
+                  <alternatives/>
+                  <typical_mistakes/>
+                  <local_habits/>
+                  <link_to_cook_book/>
+                  <example>
+                     <example_source/>
+                     <example_target/>
+                  </example>
+                  <comments_last_update date="2026-12-09 11:42:29" person="Athina Kritsotaki"/>
+               </comment>
+               <comment type="">
+                  <rationale>Το Acquisition δεν έχει κανένα αναγνωριστικό σαν πληροφορία</rationale>
+                  <alternatives/>
+                  <typical_mistakes/>
+                  <local_habits/>
+                  <link_to_cook_book/>
+                  <example>
+                     <example_source/>
+                     <example_target/>
+                  </example>
+                  <comments_last_update date="2026-12-09 11:41:58" person="Athina Kritsotaki"/>
+               </comment>
+            </comments>
+         </domain>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Acquisition_Title</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P1_is_identified_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Acquisition_Title</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E41_Appellation</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Пересування/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Acquisition_Date</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P4_has_time-span</relationship>
+                  <entity>
+                     <type>crm:E52_Time-Span</type>
+                     <instance_generator name="Time-SpanURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P82_at_some_time_within</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Acquisition_Date</source_node>
+               <target_node>
+                  <entity>
+                     <type>xsd:date</type>
+                     <instance_generator name="TypedLiteralGen">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Acquisition_type</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P2_has_type</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Acquisition_type</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E55_Type</type>
+                     <instance_generator name="ConceptURI-3">
+                        <arg name="db" type="constant">SPARRKUA</arg>
+                        <arg name="scheme" type="constant">Acquisition</arg>
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Acquisition_From_Actor_</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P23_transferred_title_from</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Acquisition_From_Actor_</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E39_Actor</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="SimpleLabel">
+                        <arg name="label" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Acquisition_To_Actor_</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P22_transferred_title_to</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Acquisition_To_Actor_</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E39_Actor</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="SimpleLabel">
+                        <arg name="label" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Document_ID</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P1_is_identified_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Document_ID</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E42_Identifier</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Type_of_documents</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P2_has_type</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Type_of_documents</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E55_Type</type>
+                     <instance_generator name="ConceptURI-3">
+                        <arg name="db" type="constant">SPARRKUA</arg>
+                        <arg name="scheme" type="constant">Documents</arg>
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Document_name</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P102_has_title</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Document_name</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E35_Title</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Назва_документу/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Responsible_Custodian_Organisation_for_the_documents</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P49_has_former_or_current_keeper</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Responsible_Custodian_Organisation_for_the_documents</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E74_Group</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="SimpleLabel">
+                        <arg name="label" type="xpath">text()</arg>
+                     </label_generator>
+                     <additional>
+                        <relationship>crm:P2_has_type</relationship>
+                        <entity>
+                           <type>crm:E55_Type</type>
+                           <instance_generator name="ConceptURI-2">
+                              <arg name="scheme" type="constant">groups</arg>
+                              <arg name="term" type="constant">organisation</arg>
+                           </instance_generator>
+                           <label_generator name="SimpleLabel">
+                              <arg name="label" type="constant">organisation</arg>
+                           </label_generator>
+                        </entity>
+                     </additional>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Authors</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P94i_was_created_by</relationship>
+                  <entity>
+                     <type>crm:E65_Creation</type>
+                     <instance_generator name="EventURI-2">
+                        <arg name="arg1" type="constant">Creation of</arg>
+                        <arg name="arg2" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Creation of</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P14_carried_out_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Authors</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E74_Group</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Автор/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Дата_Creation_Date_of_the_document</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P94i_was_created_by</relationship>
+                  <entity>
+                     <type>crm:E65_Creation</type>
+                     <instance_generator name="EventURI-2">
+                        <arg name="arg1" type="constant">Creation of</arg>
+                        <arg name="arg2" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Creation of</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P4_has_time-span</relationship>
+                  <entity>
+                     <type>crm:E52_Time-Span</type>
+                     <instance_generator name="Time-SpanURI-short">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P82_at_some_time_within</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Дата_Creation_Date_of_the_document</source_node>
+               <target_node>
+                  <entity>
+                     <type>xsd:date</type>
+                     <instance_generator name="TypedLiteralGen">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Document_topography</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P55_has_current_location</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Document_topography</source_node>
+               <target_node>
+                  <if>
+                     <exists>../Топографія_документу/text()</exists>
+                  </if>
+                  <entity>
+                     <type>crm:E53_Place</type>
+                     <instance_generator name="PlaceURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Топографія_документу/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Document_description</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P3_has_note</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Document_description</source_node>
+               <target_node>
+                  <entity>
+                     <type>rdfs:Literal</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                        <arg name="language" type="constant">en</arg>
+                     </label_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Опис_документа/text()</arg>
+                        <arg name="language" type="constant">uk</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Links_to_the_documents</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P67i_is_referred_to_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Links_to_the_documents</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E73_Information_Object</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Link_status</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>../Links_to_the_documents/text()</exists>
+                        </if>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P67i_is_referred_to_by</relationship>
+                  <entity>
+                     <type>crm:E73_Information_Object</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">../Links_to_the_documents/text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Links_to_the_documents/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P2_has_type</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Link_status</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E55_Type</type>
+                     <instance_generator name="ConceptURI-3">
+                        <arg name="db" type="constant">SPARRKUA</arg>
+                        <arg name="scheme" type="constant">Link status</arg>
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                     <additional>
+                        <relationship>crm:P2_has_type</relationship>
+                        <entity>
+                           <type>crm:E55_Type</type>
+                           <instance_generator name="ConceptURI">
+                              <arg name="term" type="constant">Link status</arg>
+                           </instance_generator>
+                           <label_generator name="Literal">
+                              <arg name="text" type="constant">Link status</arg>
+                           </label_generator>
+                        </entity>
+                     </additional>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+      </mapping>
+      <mapping>
+         <domain>
+            <source_node>/root/Valuation</source_node>
+            <target_node>
+               <entity>
+                  <type>hdto:HC10_Heritage_Valuation</type>
+                  <instance_generator name="UUID"/>
+                  <label_generator name="CompositeLabel">
+                     <arg name="label" type="constant">Valuation of</arg>
+                     <arg name="text" type="xpath">Artwork_number/text()</arg>
+                  </label_generator>
+               </entity>
+            </target_node>
+            <comments>
+               <comment type="">
+                  <rationale>Valuation</rationale>
+                  <alternatives/>
+                  <typical_mistakes/>
+                  <local_habits/>
+                  <link_to_cook_book/>
+                  <example>
+                     <example_source/>
+                     <example_target/>
+                  </example>
+                  <comments_last_update date="2026-12-14 08:18:07" person="Athina Kritsotaki"/>
+               </comment>
+            </comments>
+         </domain>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Is_heritage_of_group</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>hdto:HP12_regards_as_origin</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Is_heritage_of_group</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E74_Group</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Valuation_Title</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P1_is_identified_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Valuation_Title</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E41_Appellation</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Declaration_Title</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>hdto:HP16i_was_initiated_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Declaration_Title</source_node>
+               <target_node>
+                  <entity>
+                     <type>hdto:HC12_Heritage_Declaration_Event</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Declaration_Date</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Declaration_Title/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>hdto:HP16i_was_initiated_by</relationship>
+                  <entity variable="ff">
+                     <type>hdto:HC12_Heritage_Declaration_Event</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">../Declaration_Title/text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Declaration_Title/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P4_has_time-span</relationship>
+                  <entity>
+                     <type>crm:E52_Time-Span</type>
+                     <instance_generator name="Time-SpanURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P82_at_some_time_within</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Declaration_Date</source_node>
+               <target_node>
+                  <entity>
+                     <type>xsd:date</type>
+                     <instance_generator name="TypedLiteralGen">
+                        <arg name="text" type="xpath">text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Declaration_performing_actor</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Declaration_Title/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>hdto:HP16i_was_initiated_by</relationship>
+                  <entity>
+                     <type>hdto:HC12_Heritage_Declaration_Event</type>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">../Declaration_Title/text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">../Declaration_Title/text()</arg>
+                     </label_generator>
+                  </entity>
+                  <relationship>crm:P14_carried_out_by</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Declaration_performing_actor</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E39_Actor</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Valuation_Actor</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>hdto:HP13_had_target</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Valuation_Actor</source_node>
+               <target_node>
+                  <entity>
+                     <type>crm:E74_Group</type>
+                     <instance_generator name="ActorURI">
+                        <arg name="term" type="xpath">text()</arg>
+                     </instance_generator>
+                     <label_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
+                     </label_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+      </mapping>
+   </mappings>
+</x3ml>

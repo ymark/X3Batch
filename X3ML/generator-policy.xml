@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<generator_policy>
+   <generator name="SoftwareURI"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Object/{resource}</pattern>
+   </generator>
+   <generator name="SoftwareURI-2"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Object/{arg1}/{arg2}</pattern>
+   </generator>
+   <generator name="ObjectURI"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Object/{resource}-{term}</pattern>
+   </generator>
+   <generator name="ObjectURI-2"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>ECHOES/Object/{arg1}/{arg2}</pattern>
+   </generator>
+   <generator name="IdentifierURI"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Identifier/{term}</pattern>
+   </generator>
+   <generator name="IdentifierURI-2"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Identifier/{provider}/{term}</pattern>
+   </generator>
+   <generator name="NarrativeURI"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Narrative/{term}</pattern>
+   </generator>
+   <generator name="NarrativeURI-2"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Narrative/{provider}/{term}</pattern>
+   </generator>
+   <generator name="DocumentURI"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Document/{term}</pattern>
+   </generator>
+   <generator name="DocumentURI-2"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Document/{provider}/{term}</pattern>
+   </generator>
+   <generator name="BeliefURI"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Belief/{term}</pattern>
+   </generator>
+   <generator name="BeliefURI-2"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Belief/{provider}/{term}</pattern>
+   </generator>
+   <generator name="EventURI"
+              prefix="resbase"
+              shorten="no"
+              type="instance"
+              uuid="no">
+      <pattern>Event/{resource}-{term}</pattern>
+   </generator>
+   <generator name="EventURI-2" prefix="resbase" type="instance" uuid="no">
+      <pattern>Event/{arg1}/{arg2}</pattern>
+   </generator>
+   <generator name="EventURI-3" prefix="resbase" type="instance" uuid="no">
+      <pattern>Event/{arg1}/{arg2}/{arg3}</pattern>
+   </generator>
+   <generator name="Time-SpanURI" prefix="resbase" type="instance" uuid="no">
+      <pattern>Time-Span/{term}</pattern>
+   </generator>
+   <generator name="Time-SpanURI-short"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Time-Span/{term}</pattern>
+   </generator>
+   <generator name="PlaceURI"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Place/{term}</pattern>
+   </generator>
+   <generator name="PlaceURI-2"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Place/{arg1}/{arg2}</pattern>
+   </generator>
+   <generator name="ActorURI" prefix="resbase" type="instance" uuid="no">
+      <pattern>Actor/{term}</pattern>
+   </generator>
+   <generator name="ActorURI-short"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Actor/{term}</pattern>
+   </generator>
+   <generator name="OrgURI" prefix="resbase" type="instance" uuid="no">
+      <pattern>Organisation/{term}</pattern>
+   </generator>
+   <generator name="ConceptURI" prefix="resbase" type="instance" uuid="no">
+      <pattern>Concept/{term}</pattern>
+   </generator>
+   <generator name="ConceptURI-2" prefix="resbase" type="instance" uuid="no">
+      <pattern>Concept/{scheme}/{term}</pattern>
+   </generator>
+   <generator name="ConceptURI-3" prefix="resbase" type="instance" uuid="no">
+      <pattern>Concept/{db}/{scheme}/{term}</pattern>
+   </generator>
+   <generator name="ConceptURI-2-short"
+              prefix="resbase"
+              shorten="yes"
+              type="instance"
+              uuid="no">
+      <pattern>Concept/{scheme}/{term}</pattern>
+   </generator>
+   <generator name="OneLevelCustomURI"
+              prefix="resbase"
+              type="instance"
+              uuid="no">
+      <pattern>{level1}/{term}</pattern>
+   </generator>
+   <generator name="TwoLevelCustomURI"
+              prefix="resbase"
+              type="instance"
+              uuid="no">
+      <pattern>{level1}/{level2}/{term}</pattern>
+   </generator>
+   <generator name="SimpleLabel" type="label">
+      <pattern>{label}</pattern>
+   </generator>
+   <generator name="CompositeLabel" type="label">
+      <pattern>{label} {text}</pattern>
+   </generator>
+   <generator name="URIorUUID" type="any">
+      <custom generatorClass="gr.forth.URIorUUID">
+         <set-arg name="text"/>
+      </custom>
+   </generator>
+   <generator name="URNfromTextualContent" type="any">
+      <custom generatorClass="gr.forth.TextualContent">
+         <set-arg name="text" type="xpath"/>
+      </custom>
+   </generator>
+   <generator name="TypedLiteralGen" type="any">
+      <custom generatorClass="gr.forth.TypedLiteralGenerator">
+         <set-arg name="text"/>
+      </custom>
+   </generator>
+   <generator name="ConcatMultipleTerms1" type="any">
+      <custom generatorClass="gr.forth.ConcatMultipleTerms">
+         <set-arg name="prefix" type="constant"/>
+         <set-arg name="sameTermsDelim" type="constant"/>
+         <set-arg name="diffTermsDelim" type="constant"/>
+         <set-arg name="text1"/>
+      </custom>
+   </generator>
+</generator_policy>
