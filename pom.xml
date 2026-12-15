@@ -39,6 +39,40 @@
             <version>2.26.1</version>
         </dependency>
     </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>2.4</version>
+                <configuration>
+                        <archive>
+                                <manifest>
+                                        <addClasspath>true</addClasspath>
+                                        <mainClass>gr.forth.ics.isl.x3batch.X3Batch</mainClass>
+                                        <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
+                                </manifest>
+                                <manifestEntries>
+                                        <BuildTime>${maven.build.timestamp}</BuildTime>
+                                        <Multi-Release>true</Multi-Release>
+                                </manifestEntries>
+                        </archive>
+                        <descriptors>
+                                <descriptor>src/main/assembly/exejar.xml</descriptor>
+                        </descriptors>
+                </configuration>
+                <executions>
+                        <execution>
+                                <id>make-my-jar-with-dependencies</id>
+                                <phase>package</phase>
+                                <goals>
+                                        <goal>single</goal>
+                                </goals>
+                        </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+    
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
