@@ -21,7 +21,7 @@ public class X3Batch {
         Xlsx2Xml.executePipeline(Path.of(Resources.XLSX_FOLDER_NAME), Path.of(Resources.XML_FOLDER_NAME));
         
         System.out.println("XML --> RDF");
-        
+        Transformer.transformAll(Path.of(Resources.XML_FOLDER_NAME));
         
     }
     
