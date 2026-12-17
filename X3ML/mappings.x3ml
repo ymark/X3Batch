@@ -60,7 +60,7 @@
             <namespaces>
                <namespace prefix="rdf" uri="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
                <namespace prefix="owl" uri="http://www.w3.org/2002/07/owl#"/>
-               <namespace prefix="hdto" uri="http://isl.ics.forth.gr/ontology/echoes/"/>
+               <namespace prefix="hdto" uri="http://ontology.culturalheritagecloud.eu/hdto/"/>
                <namespace prefix="xsd" uri="http://www.w3.org/2001/XMLSchema#"/>
                <namespace prefix="rdfs" uri="http://www.w3.org/2000/01/rdf-schema#"/>
             </namespaces>
@@ -95,7 +95,7 @@
       </example_data_info>
    </info>
    <namespaces>
-      <namespace prefix="resbase" uri="http://hdto.ontology.culturalheritagecloud.eu"/>
+      <namespace prefix="resbase" uri="http://resources.culturalheritagecloud.eu/"/>
    </namespaces>
    <mappings>
       <mapping>
@@ -1712,8 +1712,8 @@
                <target_node>
                   <entity>
                      <type>crm:E53_Place</type>
-                     <instance_generator name="ConceptURI">
-                        <arg name="term" type="xpath">../Movement_Place_From_Link_to_Authority_id_/text()</arg>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">../Movement_Place_From_Link_to_Authority_id_/text()</arg>
                      </instance_generator>
                      <label_generator name="prefLabel">
                         <arg name="text" type="xpath">text()</arg>
@@ -1769,14 +1769,14 @@
                </source_relation>
                <target_relation>
                   <if>
-                     <or>
+                     <and>
                         <if>
                            <exists>../Movement_Place_To_Link_to_Authority_id_/text()</exists>
                         </if>
                         <if>
                            <exists>text()</exists>
                         </if>
-                     </or>
+                     </and>
                   </if>
                   <relationship>crm:P26_moved_to</relationship>
                </target_relation>
@@ -1786,7 +1786,7 @@
                <target_node>
                   <entity>
                      <type>crm:E53_Place</type>
-                     <instance_generator name="ConceptURI">
+                     <instance_generator name="URIorUUID">
                         <arg name="term" type="xpath">../Movement_Place_To_Link_to_Authority_id_/text()</arg>
                      </instance_generator>
                      <label_generator name="prefLabel">
