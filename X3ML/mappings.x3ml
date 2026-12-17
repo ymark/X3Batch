@@ -475,9 +475,7 @@
                <target_node>
                   <entity>
                      <type>rdfs:Literal</type>
-                     <instance_generator name="Literal">
-                        <arg name="text" type="xpath">text()</arg>
-                     </instance_generator>
+                     <instance_generator name="UUID"/>
                      <label_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">en</arg>
@@ -1093,9 +1091,7 @@
                <target_node>
                   <entity>
                      <type>crm:E41_Appellation</type>
-                     <instance_generator name="Literal">
-                        <arg name="text" type="xpath">text()</arg>
-                     </instance_generator>
+                     <instance_generator name="UUID"/>
                      <label_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">en</arg>
@@ -1571,9 +1567,7 @@
                <target_node>
                   <entity>
                      <type>rdfs:Literal</type>
-                     <instance_generator name="Literal">
-                        <arg name="text" type="xpath">text()</arg>
-                     </instance_generator>
+                     <instance_generator name="UUID"/>
                      <label_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">en</arg>
@@ -1786,7 +1780,7 @@
                <target_node>
                   <entity>
                      <type>crm:E53_Place</type>
-                     <instance_generator name="URIorUUID">
+                     <instance_generator name="ConceptURI">
                         <arg name="term" type="xpath">../Movement_Place_To_Link_to_Authority_id_/text()</arg>
                      </instance_generator>
                      <label_generator name="prefLabel">
@@ -2066,9 +2060,7 @@
                <target_node>
                   <entity>
                      <type>crm:E41_Appellation</type>
-                     <instance_generator name="Literal">
-                        <arg name="text" type="xpath">text()</arg>
-                     </instance_generator>
+                     <instance_generator name="UUID"/>
                      <label_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">en</arg>
@@ -2321,9 +2313,7 @@
                <target_node>
                   <entity>
                      <type>crm:E35_Title</type>
-                     <instance_generator name="Literal">
-                        <arg name="text" type="xpath">text()</arg>
-                     </instance_generator>
+                     <instance_generator name="UUID"/>
                      <label_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">en</arg>
@@ -2613,9 +2603,7 @@
                <target_node>
                   <entity>
                      <type>rdfs:Literal</type>
-                     <instance_generator name="Literal">
-                        <arg name="text" type="xpath">text()</arg>
-                     </instance_generator>
+                     <instance_generator name="UUID"/>
                      <label_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">en</arg>
@@ -2820,9 +2808,7 @@
                <target_node>
                   <entity>
                      <type>crm:E41_Appellation</type>
-                     <instance_generator name="Literal">
-                        <arg name="text" type="xpath">text()</arg>
-                     </instance_generator>
+                     <instance_generator name="UUID"/>
                      <label_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                      </label_generator>
