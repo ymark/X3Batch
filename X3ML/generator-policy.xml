@@ -91,6 +91,13 @@
               uuid="no">
       <pattern>Event/{resource}-{term}</pattern>
    </generator>
+   <generator name="EventURI-hashed"
+      prefix="resbase"
+      shorten="yes"
+      type="instance"
+      uuid="no">
+      <pattern>Event/{resource}/{term}</pattern>
+   </generator>
    <generator name="EventURI-2" prefix="resbase" type="instance" uuid="no">
       <pattern>Event/{arg1}/{arg2}</pattern>
    </generator>

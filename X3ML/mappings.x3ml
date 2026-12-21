@@ -475,15 +475,32 @@
                <target_node>
                   <entity>
                      <type>rdfs:Literal</type>
-                     <instance_generator name="UUID"/>
-                     <label_generator name="Literal">
+                     <instance_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">en</arg>
-                     </label_generator>
-                     <label_generator name="Literal">
-                        <arg name="text" type="xpath">../Опис_роботи/text()</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Опис_роботи</relation>
+               </source_relation>
+               <target_relation>
+                  <relationship>crm:P3_has_note</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Опис_роботи</source_node>
+               <target_node>
+                  <entity>
+                     <type>rdfs:Literal</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">uk</arg>
-                     </label_generator>
+                     </instance_generator>
                   </entity>
                </target_node>
             </range>
@@ -653,9 +670,6 @@
                      <instance_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                      </instance_generator>
-                     <label_generator name="Literal">
-                        <arg name="text" type="xpath">text()</arg>
-                     </label_generator>
                   </entity>
                </target_node>
             </range>
@@ -796,9 +810,9 @@
                <target_node>
                   <entity>
                      <type>crm:E9_Move</type>
-                     <instance_generator name="EventURI">
+                     <instance_generator name="EventURI-hashed">
                         <arg name="resource" type="xpath">Artwork_number/text()</arg>
-                        <arg name="term" type="xpath">substring(Movement_Title, 1, 30)</arg>
+                        <arg name="term" type="xpath">Movement_Title/text()</arg>
                      </instance_generator>
                      <label_generator name="Literal">
                         <arg name="text" type="xpath">Movement_Title/text()</arg>
@@ -1053,9 +1067,9 @@
             <target_node>
                <entity>
                   <type>crm:E9_Move</type>
-                  <instance_generator name="EventURI">
+                  <instance_generator name="EventURI-hashed">
                      <arg name="resource" type="xpath">Artwork_number/text()</arg>
-                     <arg name="term" type="xpath">substring(Movement_Title, 1, 30)</arg>
+                     <arg name="term" type="xpath">Movement_Title/text()</arg>
                   </instance_generator>
                   <label_generator name="Literal">
                      <arg name="text" type="xpath">Movement_Title/text()</arg>
@@ -1303,9 +1317,7 @@
                <target_node>
                   <entity>
                      <type>crm:E35_Title</type>
-                     <instance_generator name="Literal">
-                        <arg name="text" type="xpath">text()</arg>
-                     </instance_generator>
+                     <instance_generator name="UUID"/>
                      <label_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">en</arg>
@@ -1567,15 +1579,47 @@
                <target_node>
                   <entity>
                      <type>rdfs:Literal</type>
-                     <instance_generator name="UUID"/>
-                     <label_generator name="Literal">
+                     <instance_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">en</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Опис_документа</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
                      </label_generator>
-                     <label_generator name="Literal">
-                        <arg name="text" type="xpath">../Опис_документа/text()</arg>
+                  </entity>
+                  <relationship>crm:P3_has_note</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Опис_документа</source_node>
+               <target_node>
+                  <entity>
+                     <type>rdfs:Literal</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">uk</arg>
-                     </label_generator>
+                     </instance_generator>
                   </entity>
                </target_node>
             </range>
@@ -1780,8 +1824,8 @@
                <target_node>
                   <entity>
                      <type>crm:E53_Place</type>
-                     <instance_generator name="ConceptURI">
-                        <arg name="term" type="xpath">../Movement_Place_To_Link_to_Authority_id_/text()</arg>
+                     <instance_generator name="URIorUUID">
+                        <arg name="text" type="xpath">../Movement_Place_To_Link_to_Authority_id_/text()</arg>
                      </instance_generator>
                      <label_generator name="prefLabel">
                         <arg name="text" type="xpath">text()</arg>
@@ -2603,15 +2647,54 @@
                <target_node>
                   <entity>
                      <type>rdfs:Literal</type>
-                     <instance_generator name="UUID"/>
-                     <label_generator name="Literal">
+                     <instance_generator name="Literal">
                         <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">en</arg>
+                     </instance_generator>
+                  </entity>
+               </target_node>
+            </range>
+         </link>
+         <link>
+            <path>
+               <source_relation>
+                  <relation>Опис_документа</relation>
+               </source_relation>
+               <target_relation>
+                  <if>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
+                  </if>
+                  <relationship>crm:P70i_is_documented_in</relationship>
+                  <entity>
+                     <type>crm:E31_Document</type>
+                     <type>crm:E22_Human-Made_Object</type>
+                     <instance_generator name="DocumentURI">
+                        <arg name="term" type="xpath">../Document_ID/text()</arg>
+                     </instance_generator>
+                     <label_generator name="CompositeLabel">
+                        <arg name="label" type="constant">Document</arg>
+                        <arg name="text" type="xpath">../Document_ID/text()</arg>
                      </label_generator>
-                     <label_generator name="Literal">
-                        <arg name="text" type="xpath">../Опис_документа/text()</arg>
+                  </entity>
+                  <relationship>crm:P3_has_note</relationship>
+               </target_relation>
+            </path>
+            <range>
+               <source_node>Опис_документа</source_node>
+               <target_node>
+                  <entity>
+                     <type>rdfs:Literal</type>
+                     <instance_generator name="Literal">
+                        <arg name="text" type="xpath">text()</arg>
                         <arg name="language" type="constant">uk</arg>
-                     </label_generator>
+                     </instance_generator>
                   </entity>
                </target_node>
             </range>
