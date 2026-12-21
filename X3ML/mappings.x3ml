@@ -11,37 +11,22 @@
             <source_schema schema_file="SPARRK-UA_Dataset-Acquisitions.xml"
                            type="xml"
                            version="">SPARRK-UA_Dataset-Acquisitions</source_schema>
-            <namespaces>
-               <namespace prefix="" uri=""/>
-            </namespaces>
          </source_info>
          <source_info>
             <source_schema schema_file="SPARRK-UA_Dataset-Dimension.xml" type="xml" version="">SPARRK-UA_Dataset-Dimension</source_schema>
-            <namespaces>
-               <namespace prefix="" uri=""/>
-            </namespaces>
          </source_info>
          <source_info>
             <source_schema schema_file="SPARRK-UA_Dataset-Valuation.xml" type="xml" version="">SPARRK-UA_Dataset-Valuation</source_schema>
-            <namespaces>
-               <namespace prefix="" uri=""/>
-            </namespaces>
          </source_info>
          <source_info>
             <source_schema schema_file="SPARRK-UA_Dataset-MovementsShort.xml"
                            type="xml"
                            version="">SPARRK-UA_Dataset-MovementsShort</source_schema>
-            <namespaces>
-               <namespace prefix="" uri=""/>
-            </namespaces>
          </source_info>
          <source_info>
             <source_schema schema_file="SPARRK-UA_Dataset-ArtworksShort.xml"
                            type="xml"
                            version="">SPARRK-UA_Dataset-ArtworksShort</source_schema>
-            <namespaces>
-               <namespace prefix="" uri=""/>
-            </namespaces>
          </source_info>
       </source>
       <target>
@@ -467,6 +452,9 @@
                   <relation>Artwork_description</relation>
                </source_relation>
                <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
                   <relationship>crm:P3_has_note</relationship>
                </target_relation>
             </path>
@@ -489,6 +477,9 @@
                   <relation>Опис_роботи</relation>
                </source_relation>
                <target_relation>
+                  <if>
+                     <exists>text()</exists>
+                  </if>
                   <relationship>crm:P3_has_note</relationship>
                </target_relation>
             </path>
@@ -511,6 +502,11 @@
                   <relation>Artwork_Image_link</relation>
                </source_relation>
                <target_relation>
+                  <if>
+                     <exists>
+                        text()
+                     </exists>
+                  </if>
                   <relationship>hdto:HP9i_has_visual_representation</relationship>
                </target_relation>
             </path>
@@ -827,6 +823,11 @@
                   <relation>Artwork_number== Artwork_number</relation>
                </source_relation>
                <target_relation>
+                  <if>
+                     <exists>
+                        Acquisition_Title/text()
+                     </exists>
+                  </if>
                   <relationship>crm:P24i_changed_ownership_through</relationship>
                </target_relation>
             </path>
@@ -865,7 +866,7 @@
                   </entity>
                </target_node>
             </range>
-         </link>
+         </link> 
       </mapping>
       <mapping>
          <domain>
@@ -1254,7 +1255,14 @@
                </source_relation>
                <target_relation>
                   <if>
-                     <exists>text()</exists>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
                   </if>
                   <relationship>crm:P70i_is_documented_in</relationship>
                   <entity>
@@ -1295,7 +1303,14 @@
                </source_relation>
                <target_relation>
                   <if>
-                     <exists>text()</exists>
+                     <and>
+                        <if>
+                           <exists>text()</exists>                           
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
                   </if>
                   <relationship>crm:P70i_is_documented_in</relationship>
                   <entity>
@@ -1337,7 +1352,14 @@
                </source_relation>
                <target_relation>
                   <if>
-                     <exists>text()</exists>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
                   </if>
                   <relationship>crm:P70i_is_documented_in</relationship>
                   <entity>
@@ -1389,7 +1411,14 @@
                </source_relation>
                <target_relation>
                   <if>
-                     <exists>text()</exists>
+                     <and>
+                        <if>
+                           <exists>text()</exists>
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
                   </if>
                   <relationship>crm:P70i_is_documented_in</relationship>
                   <entity>
@@ -1510,7 +1539,14 @@
                </source_relation>
                <target_relation>
                   <if>
-                     <exists>text()</exists>
+                     <and>
+                        <if>
+                           <exists>text()</exists>                           
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
                   </if>
                   <relationship>crm:P70i_is_documented_in</relationship>
                   <entity>
@@ -1557,7 +1593,14 @@
                </source_relation>
                <target_relation>
                   <if>
-                     <exists>text()</exists>
+                     <and>
+                        <if>
+                           <exists>text()</exists>                           
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
                   </if>
                   <relationship>crm:P70i_is_documented_in</relationship>
                   <entity>
@@ -1594,7 +1637,14 @@
                </source_relation>
                <target_relation>
                   <if>
-                     <exists>text()</exists>
+                     <and>
+                        <if>
+                           <exists>text()</exists>                           
+                        </if>
+                        <if>
+                           <exists>../Document_ID/text()</exists>
+                        </if>
+                     </and>
                   </if>
                   <relationship>crm:P70i_is_documented_in</relationship>
                   <entity>
