@@ -17,7 +17,6 @@ public class X3Batch {
         initFolders();
         
         System.out.println("Transforming XLSX to XML");
-//        Xlsx2Xml.executePipeline(Path.of("Y:/Projects/SPARRK-UA/technical/xlsx/"), Path.of("Y:/Projects/SPARRK-UA/technical/xml/v2/"));
         Xlsx2Xml.executePipeline(Path.of(Resources.XLSX_FOLDER_NAME), Path.of(Resources.XML_FOLDER_NAME));
         
         System.out.println("XML --> RDF");
