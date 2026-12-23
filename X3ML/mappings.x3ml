@@ -124,7 +124,7 @@
                   </entity>
                </target_node>
             </range>
-         </link>
+         </link> 
          <link>
             <path>
                <source_relation>
@@ -823,11 +823,6 @@
                   <relation>Artwork_number== Artwork_number</relation>
                </source_relation>
                <target_relation>
-                  <if>
-                     <exists>
-                        Acquisition_Title/text()
-                     </exists>
-                  </if>
                   <relationship>crm:P24i_changed_ownership_through</relationship>
                </target_relation>
             </path>
@@ -866,7 +861,7 @@
                   </entity>
                </target_node>
             </range>
-         </link> 
+         </link>
       </mapping>
       <mapping>
          <domain>
@@ -995,7 +990,7 @@
             </range>
          </link>
       </mapping>
-      <mapping>
+      <mapping> 
          <domain>
             <source_node>/root/Artwork/Material</source_node>
             <target_node>
